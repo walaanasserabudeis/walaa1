@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نجمة Walaa Nasser Abu Dais</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700&display=swap" rel="stylesheet">
+<!-- مكتبة تأثيرات التمرير AOS -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<style>
+:root {
+    --gold: #FFD700;
+    --gold-light: #ffe799;
+    --bg-dark: #0d0f1a;
+    --text-light: #fff9cc;
+}
+body {
+    margin: 0;
+    background: var(--bg-dark);
+    color: var(--gold);
+    font-family: 'Cairo', sans-serif;
+    overflow-x: hidden;
+}
+
+/* 🌌 خلفية النجوم */
+.stars, .twinkling {
+    position: fixed;
+    top:0; left:0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: -1;
+}
+.stars {
+    background: url('https://www.script-tutorials.com/demos/360/images/stars.png') repeat;
+    animation: moveStars 200s linear infinite;
+}
+.twinkling {
+    background: url('https://www.script-tutorials.com/demos/360/images/twinkling.png') repeat;
+    animation: moveTwinkling 400s linear infinite;
+}
+@keyframes moveStars { from {background-position:0 0;} to {background-position:-10000px 5000px;} }
+@keyframes moveTwinkling { from {background-position:0 0;} to {background-position:10000px -5000px;} }
+
+/* ✨ رأس الصفحة */
+header {
+    text-align: center;
+    padding: 40px 10px 20px;
+}
+h1 {
+    font-size: 3rem;
+    margin: 0;
+    background: linear-gradient(90deg, var(--gold), #fff8b3, var(--gold));
+    background-size: 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 5s linear infinite;
+    text-shadow: 0 2px 8px #000;
+}
+@keyframes shine {
+    0% {background-position: 0%;}
+    100% {background-position: 200%;}
+}
+
+/* 📸 معرض الصور */
+.gallery {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin: 40px auto;
+    max-width: 1000px;
+}
+.card {
+    background: rgba(25, 30, 50, 0.9);
+    border: 3px solid var(--gold);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 25px #000a, 0 0 20px var(--gold-light);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 8px 35px #FFD700aa;
+}
+.card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: brightness(1.1) contrast(1.05) saturate(1.2);
+}
+
+/* ℹ️ معلومات النجمة */
+.star-info, .goto-star-section {
+    background: rgba(25, 30, 50, 0.95);
+    border-radius: 14px;
+    margin: 25px auto 30px;
+    max-width: 700px;
+    box-shadow: 0 4px 30px #0009;
+    padding: 32px 24px;
+    font-size: 1.2rem;
+    line-height: 2;
+    text-align: center;
+}
+.star-coord {color: var(--gold-light);}
+.birthday {color: var(--text-light);}
+.dedication {font-style: italic; color: var(--gold-light);}
+
+/* 🎯 زر الانتقال */
+.goto-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold), #f5c400);
+    color: #22263a;
+    text-decoration: none;
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 18px #FFD70066;
+    transition: all 0.3s ease;
+}
+.goto-btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 6px 24px #FFD700aa;
+}
+
+/* iframe */
+iframe {
+    width: 98%;
+    height: 520px;
+    display: block;
+    margin: 0 auto 40px;
+    border: 3px solid var(--gold);
+    border-radius: 12px;
+    box-shadow: 0 2px 18px #000b, 0 0 20px var(--gold-light);
+}
+
+/* 🎵 زر الموسيقى */
+.music-btn {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(25, 30, 50, 0.9);
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    padding: 12px;
+    font-size: 20px;
+    color: var(--gold);
+    cursor: pointer;
+    box-shadow: 0 4px 20px #000a;
+    z-index: 10;
+    transition: transform 0.3s ease;
+}
+.music-btn:hover {transform: scale(1.1);}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<div class="twinkling"></div>
+
+<!-- 🎵 مشغل الموسيقى -->
+<audio id="bg-music" src="music.mp3" autoplay loop></audio>
+<div class="music-btn" onclick="toggleMusic()" title="تشغيل/إيقاف الموسيقى">🎵</div>
+
+<header data-aos="fade-down">
+    <h1>🌟 نجمة Walaa Nasser Abu Dais 🌟</h1>
+</header>
+
+<div class="gallery" data-aos="zoom-in">
+    <div class="card">
+        <img src="certificate.jpg" alt="شهادة النجمة">
+    </div>
+    <div class="card">
+        <img src="user-image-1.jpg" alt="صورة Walaa Nasser Abu Dais">
+    </div>
+</div>
+
+<section class="star-info" data-aos="fade-up">
+    <div class="star-coord">الإحداثيات: RA 19h 28m 42.04s | Dec +18° 47′ 55.1″</div>
+    <div class="birthday">تمت تسمية هذه النجمة تكريمًا لميلادك في <b>15 أغسطس 2005</b></div>
+    <div class="dedication">"نتمنى لك يومًا مليئًا بالفرح ولحظات لامعة!"</div>
+</section>
+
+<section class="goto-star-section" data-aos="fade-up">
+    <h2>🔭 استكشف نجمتك الآن</h2>
+    <p>للعثور على نجمتك، اضغط الزر أدناه وافتح Stellarium Web ثم ابحث باستخدام الإحداثيات:</p>
+    <div><b>RA:</b> 19h 28m 42.04s | <b>Dec:</b> +18° 47′ 55.1″</div><br>
+    <a class="goto-btn" href="https://stellarium-web.org/" target="_blank">🚀 انتقل إلى Stellarium Web</a>
+</section>
+
+<div style="text-align:center;color:var(--gold);font-size:1.3rem;margin-bottom:10px;" data-aos="fade-up">
+    خريطة السماء التفاعلية
+</div>
+<iframe src="https://stellarium-web.org/" data-aos="fade-up"></iframe>
+
+<!-- مكتبة AOS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init({ duration: 1200 });
+
+let music = document.getElementById('bg-music');
+// يبدأ الصوت منخفض
+music.volume = 0.2; 
+
+function toggleMusic() {
+    if (music.paused) {
+        music.play();
+    } else {
+        music.pause();
+    }
+}
+</script>
+</body>
+</html>
